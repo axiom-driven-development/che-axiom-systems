@@ -57,6 +57,8 @@ meta:
     A10 (the text states what is needed; it does not ask a question and
     answer it itself) was added on 2026-12-10 at the author's request; his
     words are quoted in the entry's rationale.
+    A13 (an abstract is self-contained) was added on 2026-12-23 at the
+    author's request; his words are quoted in the entry's rationale.
 
 # Primitive terms — undefined concepts that form the foundation
 primitives:
@@ -101,6 +103,11 @@ axioms:
       specific axiom this one generalizes, not a parent domain. Inheritance
       runs the other way: this axiom applies to mathematical articles as it
       stands.
+    narrowed_by: |
+      A13_abstract_self_contained (added 2026-12-23). In an abstract the two
+      permitted forward pointers, the roadmap and the promissory note, are
+      not available: its reader may hold the abstract and nothing after it.
+      Sentences outside the abstract are not affected.
 
     statement_natural: |
       In a scholarly article of any discipline, a sentence may depend only on
@@ -1779,3 +1786,125 @@ axioms:
           Without the pointer the restriction would be a choice with no
           reason given, case (2)(b). The pointer is a promissory note
           under A1 and is needed here. (Constructed for this axiom.)
+
+  - id: "A13_abstract_self_contained"
+    name: "An abstract is self-contained"
+    one_liner: "A reader who has only the abstract can understand every sentence of it and knows what the article found. It leans on nothing given only in the body, and it states the findings instead of announcing them."
+    statement_natural: |
+      The abstract is read by people who may never open the article: in a
+      database, in a list of search results, on the first page of a
+      document someone has only a minute for. It is therefore written to
+      be read alone. This asks two things.
+
+      (1) Understood alone. Everything a sentence of the abstract needs
+          is in the abstract or already known to its intended readers.
+          Five kinds of dependence on the body are defects (closed list;
+          a sixth is not added by analogy): (a) a term, name or
+          abbreviation used in a sense the body gives; (b) a pointer to
+          a table, figure, section, equation or numbered reference in
+          the body; (c) a number without the unit, base or date it needs
+          to be read; (d) a finding without the condition or assumption
+          it holds under, when a reader would otherwise take it more
+          widely than the article claims; (e) a comparison without what
+          is compared.
+      (2) Complete alone. The abstract says what the article asks, what
+          was done, what was found, and what limits the finding. A
+          sentence that only announces that something is in the article
+          ("results are discussed", "implications are given") does not
+          say it.
+
+      The two forward pointers A1 allows, the roadmap and the promissory
+      note, are not used in an abstract: both assume a reader who goes on
+      reading.
+
+      The remedy is to supply the missing content in a few words, or to
+      leave out the sentence that needs it when the main finding does not
+      depend on it. Sending the reader to the body is not a remedy.
+
+      Not defects: a term the intended readers know; prior work named by
+      author and year in words; a table or figure that is part of the
+      abstract itself. Detail that is left out and not leaned on is not a
+      defect either: self-contained does not mean exhaustive.
+
+      An executive summary that is handed out or read without its report
+      does the same work as an abstract and is written by this axiom.
+    statement_formal: |
+      Let Abs be the sentences of the abstract, Body the rest of the
+      article, R the intended readers, and Needs(s) as in A1.
+        Closed(Abs)    ⟺  ∀ s ∈ Abs, ∀ x ∈ Needs(s):
+                             intro(x) ∈ Abs ∨ Known(R, x)
+        Complete(Abs)  ⟺  ∀ c ∈ {question, approach, main finding,
+                             limit of the finding}:
+                             ∃ s ∈ Abs that states the content of c
+                             (announcing that Body holds c is not
+                             stating it)
+      Axiom:   Closed(Abs) ∧ Complete(Abs).
+      A1's exceptions E1 and E2 do not apply to s ∈ Abs.
+      Remedy for x with intro(x) ∈ Body:  supply x in Abs, or delete s
+      when no component of Complete(Abs) rests on s.
+    rationale: |
+      A1 reasons about a reader who holds a prefix of the article and
+      will read on. The reader of an abstract often holds the abstract
+      and nothing else, so what A1 lets the text postpone is, for this
+      reader, never supplied.
+      The author does not see the gap, because the author knows the body.
+      The defect is common after revision: the abstract is shortened,
+      and the definition, the base of a percentage or the assumption
+      behind an estimate is what gets cut, since the body still has it.
+      Complete(Abs) is needed besides Closed(Abs): an abstract that says
+      only that results are reported leans on nothing and tells the
+      reader nothing.
+      Independence from A1. A1 permits promissory notes and roadmaps and
+      says nothing about omission; this axiom excludes both pointers from
+      the abstract and requires the findings to be stated.
+      Relation to other axioms. A4 and A5 govern the Introduction and
+      leave the abstract out of scope; an abstract states results.
+      mathematical-writing A7 (symbols enter where they are first
+      needed) is narrower and is compatible: naming an object in words is
+      the usual way to satisfy this axiom.
+      Added on 2026-12-23 at the author's request, in his words:
+        「摘要必須要self-contained，這個我覺得可以順便加入學術寫作的axiom」
+      The closed list, the completeness half and the extension to
+      executive summaries are this axiom's reading of that request; no
+      style manual was checked for it.
+    violations:
+      - description: "Terms, an assumption and a table that only the body supplies"
+        content: |
+          Abstract. Under the baseline scenario, the pooled arrangement
+          costs 40% less for heavy users (see Table 6).
+        explanation: |
+          The reader cannot tell what the baseline scenario assumes, what
+          is pooled, who counts as a heavy user, or what the 40% is
+          measured against, and Table 6 is not in the abstract: kinds
+          (a), (b), (d) and (e). (Constructed for this axiom.)
+      - description: "Findings announced, not stated"
+        content: |
+          Abstract. We compare two ways of scheduling clinic visits. The
+          results are reported and their implications are discussed.
+        explanation: |
+          Every sentence can be understood, but the reader learns neither
+          what was found nor what limits it, so Complete(Abs) fails.
+          (Constructed for this axiom.)
+    compliant:
+      - description: "The same finding with its terms, base and assumption supplied"
+        content: |
+          Abstract. We compare the yearly cost of buying one software
+          licence per person with that of one licence shared by a team of
+          five. For staff who use the software every day, sharing costs
+          40% less than individual licences, assuming that no two members
+          of a team need it at the same hour.
+        explanation: |
+          What is compared, who the finding is about, the base of the
+          percentage and the assumption are all in the abstract, in a few
+          words each. The scenario's other details stay in the body, and
+          nothing here leans on them. (Constructed for this axiom.)
+      - description: "Findings and their limit stated"
+        content: |
+          Abstract. We compare two ways of scheduling clinic visits, by
+          fixed slots and by arrival order. In a simulation of one
+          clinic, fixed slots shortened the average wait from 40 to 25
+          minutes; the simulation does not include missed appointments.
+        explanation: |
+          Question, approach, finding and limit are each stated, so a
+          reader who stops here knows what the article found and how far
+          it reaches. (Constructed for this axiom.)
