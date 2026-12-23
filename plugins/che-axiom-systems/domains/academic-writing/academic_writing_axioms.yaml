@@ -57,8 +57,9 @@ meta:
     A10 (the text states what is needed; it does not ask a question and
     answer it itself) was added on 2026-12-10 at the author's request; his
     words are quoted in the entry's rationale.
-    A13 (an abstract is self-contained) was added on 2026-12-23 at the
-    author's request; his words are quoted in the entry's rationale.
+    A13 (an abstract is self-contained) and A14 (words are left out only
+    where they can be put back in one way) were added on 2026-12-23 at the
+    author's request; his words are quoted in the entries' rationales.
 
 # Primitive terms — undefined concepts that form the foundation
 primitives:
@@ -1908,3 +1909,215 @@ axioms:
           Question, approach, finding and limit are each stated, so a
           reader who stops here knows what the article found and how far
           it reaches. (Constructed for this axiom.)
+
+  - id: "A14_ellipsis_recoverable"
+    name: "Words are left out only where the reader can put them back in one way"
+    one_liner: "A repeated word or part of a name may be left out when its source stands earlier in the same unit and only one filling fits; otherwise it is written. Five situations (closed): a shortened name, a missing head noun, a missing predicate or clause, a missing subject, a missing standard of comparison. Where the filling is plain, writing everything out again in every sentence is not asked for."
+    statement_natural: |
+      Ellipsis here means leaving out words that the text has already
+      given and that the reader is expected to put back. The general rule
+      is the same in every situation; what has to be checked differs.
+
+      General rule. Words are left out only if both hold:
+
+      (a) Source. The words to be put back stand earlier in the same
+          unit. A unit is a paragraph, one item of a list, a caption, a
+          table note, or a statement set apart to be read alone (a
+          theorem, a definition). A new unit writes the words again at
+          its first use of them. Within one sentence the source may also
+          follow.
+      (b) One filling. Exactly one filling fits the grammar and the
+          sense, and the sentence with that filling is the claim the
+          article makes.
+
+      If either fails, the words are written. When in doubt, they are
+      written.
+
+      The five situations (closed list; a sixth is not added by analogy):
+
+      (1) Shortened name. Part of a name given in full is dropped ("the
+          clinic" for "the Northgate Community Clinic"). Check that the
+          part kept does not also fit another thing the article names,
+          in this unit or elsewhere: if two products are both called
+          Ultra, neither is shortened to Ultra. A label the author has
+          made up is not a shortened name; it is defined first.
+      (2) Missing head noun. A number, an order word or an adjective
+          stands alone ("two were excluded", "the second is slower").
+          Check which set it counts or orders: one set only.
+      (3) Missing predicate or clause ("Group B did not"; "if so";
+          "otherwise"). Check that the predicate put back is the whole
+          earlier one, with its object, time and negation, and that it
+          is true of the new subject.
+      (4) Missing subject. A clause takes over the subject of the clause
+          before it. Check that no clause in between has introduced
+          another possible subject. English allows this mainly between
+          joined clauses; Chinese allows it across sentences
+          (承前省略), so there the check is needed more often.
+      (5) Missing standard of comparison ("is faster", "costs 40%
+          less"). Check that the sentence or the one before it names one
+          thing to compare with, and one quantity.
+
+      The other side of the rule. Where (a) and (b) plainly hold, the
+      short form is preferred to repeating the full one in every
+      sentence. This side is a tendency, not a requirement: a full form
+      that is not needed makes a sentence heavy, while a missing one can
+      make it wrong. Repetition is kept where the full form is what the
+      sentence is about, as in a definition or a contrast of two names.
+
+      Outside this axiom. Content that is only implied, such as a
+      condition or an assumption the text has never stated, is not
+      ellipsis: there are no particular words to put back, and it has to
+      be stated. Omitted owners, omitted subjects of non-finite phrases
+      and omitted agents belong to A11, which applies its own test.
+      Pronouns belong to the house style.
+    statement_formal: |
+      Let e be an ellipsis of situation k ∈ {1,...,5} in sentence s of
+      unit U.
+        Fill(e)    :=  { w : w fits e in grammar and in sense, given the
+                         text up to and including s }.
+        Source(e)  ⟺  the words of the intended filling occur in U
+                       before e, or in s itself.
+        Rival₁(e)  ⟺  k = 1 and the part kept is also part of the name
+                       of another thing the article names.
+        OK(e)      ⟺  Source(e) ∧ |Fill(e)| = 1 ∧ ¬Rival₁(e)
+                       ∧ s[e := its filling] is the claim made.
+      Axiom:     e occurs in the article  ⟹  OK(e).
+      Remedy:    if ¬OK(e), write the filling in s.
+      Tendency:  if OK(e) would plainly hold and the full form is not
+                 itself the point of s, prefer the short form.
+    rationale: |
+      The writer knows the filling and so does not see that a second one
+      fits; that is why the test is run on the printed words. The unit is
+      in the rule because readers enter a text at a list item, a caption
+      or a theorem, and because a full name three paragraphs back is not
+      at hand. The two sides have different weights because their costs
+      differ: repetition is slow, a wrong filling is an error.
+
+      What the literature says, and how far it supports this axiom.
+      Kinds. Halliday and Hasan (1976, p. 142) call ellipsis
+      "substitution by zero", limit the term to structures that
+      "presuppose some preceding item, which then serves as the source of
+      the missing information" (p. 143), and divide it into nominal,
+      verbal and clausal. Condition (a) and situations (2) and (3) follow
+      them. Situations (1) and (5) are wider than their term: a shortened
+      name is still a complete noun phrase.
+      The test. Lü Shuxiang (呂叔湘, 1979) sets two conditions for
+      calling something 省略: without its context the sentence is unclear
+      until words are supplied; and the sentence so completed is one that
+      is actually said, with only one possible filling
+      (「添補的詞語只有一種可能」). Where no particular words can be fixed,
+      he says the content is implied, not omitted. Condition (b) and the
+      exclusion of implied content are taken from this. He states when a
+      sentence counts as elliptical; using it as a rule for when a writer
+      may omit is this axiom's step.
+      How short. Ariel (1990) orders referring expressions on a scale
+      from full name with a modifier, through descriptions and
+      pronouns, to gaps: the more accessible the thing is to the
+      addressee, the shorter the expression. She names four factors (pp. 28-29):
+      distance from the last mention, competition from other candidates,
+      saliency, and unity (whether both stand in the same stretch of
+      discourse). Distance and unity are the reason for the unit in (a);
+      competition is the reason for (b) and for the check in situation
+      (1). Her scale describes how speakers choose; it does not
+      prescribe.
+      Why not always in full. Gordon, Grosz and Gilliom (1993) report
+      five reading-time experiments on when a pronoun is preferable to a
+      repeated name or description, and find that one entity in each
+      utterance, the one linking it to the utterance before, is
+      preferentially realized as a pronoun. This is evidence that
+      repeating a full name is not free. It compares pronouns with
+      repeated names, not shortened names with full ones, so it supports
+      the direction of the tendency and not a rule for names.
+      What was read. Of Gordon et al., the abstract. The other three are
+      cited through later works that quote or summarize them: Halliday
+      and Hasan through Kunz, Maksymski and Steiner (2009), Ariel through
+      von Heusinger (2007), Lü through a later paper that quotes the
+      passage. The originals have not been checked; check them before
+      citing them in an article.
+
+      Relation to other axioms. A1 forbids leaning on what comes later;
+      (a) is its counterpart for words left out. A11 covers slots that
+      grammar lets stand empty and leaves the standard of a comparison
+      aside; situation (5) takes it up. In an abstract (A13) the same
+      rule holds with each item, or the single paragraph, as the unit.
+      Added on 2026-12-23 at the author's request, in his words:
+        「名稱寫全應該就是傾向，也不是完全，如果太明顯的話是可以省略」
+        「ellipsis 專門做成axiom吧，可以分別說不同狀況的 ellipsis」
+      The five situations, the unit and the checks are this axiom's
+      reading of that request.
+    violations:
+      - description: "(1) A shortened name that fits two things"
+        content: |
+          We recruited at the Northgate Community Clinic and the Eastgate
+          Community Clinic. The community clinic closed in May.
+        explanation: |
+          The part kept fits both names. Write "Northgate" or "the
+          Northgate clinic". (Constructed for this axiom.)
+      - description: "(1) The full name repeated where nothing else is in view"
+        content: |
+          We recruited at the Northgate Community Clinic. The Northgate
+          Community Clinic has four rooms, and the Northgate Community
+          Clinic opens at eight.
+        explanation: |
+          Nothing is unclear, so no condition is broken; the tendency is.
+          "The clinic" has one filling in both places. (Constructed for
+          this axiom.)
+      - description: "(2) A number that could count either of two sets"
+        content: |
+          Twelve schools and forty teachers took part. Three withdrew.
+        explanation: |
+          Three schools or three teachers. (Constructed for this axiom.)
+      - description: "(3) A predicate that can be put back in two ways"
+        content: |
+          The first group did not improve because of the training. The
+          second group did.
+        explanation: |
+          "Did" can be filled as "improved because of the training" or as
+          "improved", for whatever reason; these are different claims.
+          (Constructed for this axiom.)
+      - description: "(4) A subject dropped after another has come in (Chinese)"
+        content: |
+          研究助理寄出問卷，受試者填完後寄回，再輸入資料庫。
+        explanation: |
+          The subject of 輸入 is meant to be the assistant, but the
+          nearest one is the participants. Write 再由研究助理輸入資料庫.
+          (Constructed for this axiom.)
+      - description: "(5) A comparison with no single standard"
+        content: |
+          Method A takes 10 minutes and Method B takes 20. Method C is
+          faster.
+        explanation: |
+          Faster than A, than B, or than both. (Constructed for this
+          axiom.)
+    compliant:
+      - description: "(1) Full at first use, short after, full again in a new unit"
+        content: |
+          1. We recruited at the Northgate Community Clinic. The clinic
+             has four rooms.
+          2. Staff at the Northgate Community Clinic were interviewed in
+             June.
+        explanation: |
+          In item 1 "the clinic" has its source one sentence back and one
+          filling. Item 2 is a new unit and gives the name again.
+          (Constructed for this axiom.)
+      - description: "(2) and (3) One set, one predicate"
+        content: |
+          Forty teachers took part; three withdrew. The first group
+          improved by five points, and the second did not improve.
+        explanation: |
+          "Three" can count only teachers, and "the second" only groups.
+          The predicate is repeated in part, so its extent is fixed.
+          (Constructed for this axiom.)
+      - description: "(4) The subject carries over (Chinese)"
+        content: |
+          研究助理寄出問卷，收回後輸入資料庫。
+        explanation: |
+          No other subject comes in between, so 研究助理 is the only
+          filling for 收回 and 輸入. Repeating it would add nothing.
+          (Constructed for this axiom.)
+      - description: "(5) The standard is one sentence back"
+        content: |
+          Method A takes 20 minutes. Method B is 5 minutes faster.
+        explanation: |
+          One thing to compare with and one quantity are in view.
+          (Constructed for this axiom.)

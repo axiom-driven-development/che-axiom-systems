@@ -31,6 +31,7 @@ follow and check it.
 | `A11_bearer_named` | A sentence names what its words are about, unless only one candidate is in view | A relational noun (the bias, the discrimination), a verbal phrase without a subject (written as, after adjustment) and a passive without an agent each have their owner, subject or agent named in the sentence, unless the sentence and the one before it leave exactly one candidate or a stated convention fixes it. Pronouns are left to the house style |
 | `A12_forward_pointer_only_when_needed` | A pointer to a later section is written only where the present passage needs it | A forward pointer to a unit beyond the next one is written in the overview, or where deleting it would leave a claim unsupported, a choice unexplained or a raised case untreated. Otherwise the later section says it where it is used |
 | `A13_abstract_self_contained` | An abstract is self-contained | A reader who has only the abstract understands every sentence (no term, pointer, base, assumption or comparison given only in the body; closed list of five) and knows the question, the approach, the finding and its limit. A1's roadmap and promissory note are not used in an abstract. An executive summary read without its report is written the same way |
+| `A14_ellipsis_recoverable` | Words are left out only where the reader can put them back in one way | The source stands earlier in the same unit and exactly one filling fits. Five situations (closed), each with its own check: shortened name, missing head noun, missing predicate or clause, missing subject, missing standard of comparison. Where the filling is plain, the short form is preferred (a tendency) |
 
 ## Provenance
 
@@ -52,7 +53,7 @@ research question, the literature's gap is stated, not closed by the author's ow
 step) on 2026-12-03; A6 (the Introduction carries no technical detail that only a
 later section uses) on 2026-12-04; A7 (omissions of other works stated neutrally),
 A8 (appendix versus supplementary material) and A9 (citing the whole work) on
-2026-12-08, when this domain also became the parent of `mathematical-writing`; A10 (no question that the text answers itself), A11 (the owner, subject or agent is named unless one candidate is in view) and A12 (a distant forward pointer only where the present passage needs it) on 2026-12-10; A13 (an abstract is self-contained) on 2026-12-23. Further axioms of article craft
+2026-12-08, when this domain also became the parent of `mathematical-writing`; A10 (no question that the text answers itself), A11 (the owner, subject or agent is named unless one candidate is in view) and A12 (a distant forward pointer only where the present passage needs it) on 2026-12-10; A13 (an abstract is self-contained) and A14 (ellipsis only where one filling fits) on 2026-12-23. Further axioms of article craft
 belong here when they hold across disciplines; axioms specific to formal
 mathematical exposition stay in `mathematical-writing`.
 

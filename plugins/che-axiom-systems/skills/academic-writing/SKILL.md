@@ -1,6 +1,6 @@
 ---
 name: academic-writing
-description: "學術論文寫作的順序與結構紀律，適用任何學科（哲學、實證科學、數學）。寫或修訂期刊論文時使用——這句用到的術語、符號、原則後面才定義、「見第六節」到底算預告還是前向引用、引言最後的導覽段可不可以指向後文、先陳述主張再把論證放到後面行不行、定義寫在前面但內容要到後面才給、要把段落搬前搬後。Use when writing or revising a scholarly article in any discipline and a sentence leans on a term, symbol, principle, number or quotation given only later, or when deciding whether a forward pointer is a roadmap, a promissory note, or a defect. Covers no forward dependence and the rule that each element (an example, a finding, a quotation) appears only after the question it answers (generalizing mathematical-writing's A4 and A5 beyond formal mathematics). 也用於：開場就丟出案例或結果讀起來突兀、例子擺在哪裡、段落之間缺承接；引用文獻放在哪裡、介紹一個估計量或方法時要不要順便交代出處與性質、文獻回顧要不要獨立成節；引言裡可不可以先講自己的結果、結果會不會太早揭露、研究問題之前可以放什麼；講文獻時把幾篇的結果接起來推出結論算不算已知、文獻的問題要不要在開頭點出來、能不能在開頭順手補上文獻沒證的一步；寫別人沒做到的事語氣會不會太衝、證明放附錄還是補充材料、引用要不要附頁數；段落開頭用問句帶出下一步、自問自答、設問句要不要改成直述句；這句的主詞是誰、「the discrimination」是哪個模型的、被動句沒說誰做的、分詞片語開頭不知道在講誰；要不要在前面先提醒後面某一節會做什麼、「we return to this in Section 7」該不該留；摘要能不能單獨讀懂（self-contained）、可不可以寫「見表 6」。也是 mathematical-writing 的父領域。"
+description: "學術論文寫作的順序與結構紀律，適用任何學科（哲學、實證科學、數學）。寫或修訂期刊論文時使用——這句用到的術語、符號、原則後面才定義、「見第六節」到底算預告還是前向引用、引言最後的導覽段可不可以指向後文、先陳述主張再把論證放到後面行不行、定義寫在前面但內容要到後面才給、要把段落搬前搬後。Use when writing or revising a scholarly article in any discipline and a sentence leans on a term, symbol, principle, number or quotation given only later, or when deciding whether a forward pointer is a roadmap, a promissory note, or a defect. 也用於：開場就丟出案例或結果讀起來突兀、例子擺在哪裡、段落之間缺承接；引用文獻放在哪裡、介紹一個估計量或方法時要不要順便交代出處與性質、文獻回顧要不要獨立成節；引言裡可不可以先講自己的結果、結果會不會太早揭露、研究問題之前可以放什麼；講文獻時把幾篇的結果接起來推出結論算不算已知、文獻的問題要不要在開頭點出來、能不能在開頭順手補上文獻沒證的一步；寫別人沒做到的事語氣會不會太衝、證明放附錄還是補充材料、引用要不要附頁數；段落開頭用問句帶出下一步、自問自答、設問句要不要改成直述句；這句的主詞是誰、「the discrimination」是哪個模型的、被動句沒說誰做的、分詞片語開頭不知道在講誰；要不要在前面先提醒後面某一節會做什麼、「we return to this in Section 7」該不該留；摘要能不能單獨讀懂（self-contained）、可不可以寫「見表 6」；名稱要每次寫全還是可以省略（ellipsis、承前省略、簡稱）、「Three withdrew」是三個什麼、「比較快」是跟誰比。也是 mathematical-writing 的父領域。"
 argument-hint: "[自然語言 | axiom-ID]（裸呼叫＝載入本域待命）"
 ---
 
@@ -35,10 +35,11 @@ Skill(skill="che-axiom-systems:axiom-based", args="academic-writing: <查詢>")
 | `A11_bearer_named` | 句子要說出它講的是誰的、什麼被怎樣、誰做的。三種位置（封閉列舉）：關係名詞的所有者（the bias、the discrimination 是誰的）、沒有自己主詞的動詞片語與名詞化（written as、after adjustment：什麼被寫成、被調整）、沒有施事者的被動（is assumed：誰假設）。只有兩種情況可以不寫：這一句與前一句裡恰好只有一個候選，或前文已明定慣例。代名詞指涉不明歸所用的格式規範（本 plugin 是 apa7-style） |
 | `A12_forward_pointer_only_when_needed` | 指向較遠後文的句子（「第 5 節會把一般情形化約成……，那一節用……」）只在兩處寫（封閉列舉）：文章的章節導覽或一節開頭的組織說明；或這裡需要它：刪掉之後，這裡的某個主張沒有依據、某個選擇沒有理由、或剛提出的情況沒有交代。其餘的留給後面那一節在用到的地方自己說。刪之前要確認後面那一節真的有說。「遠」指不是本單元也不是下一個單元 |
 | `A13_abstract_self_contained` | 摘要單獨讀就要看得懂、也說完整。看得懂：不依賴正文才給的東西（封閉列舉五種：詞義或縮寫、指向正文的表圖章節、數字的單位／基準／日期、結果成立的條件或假設、比較的對象）。說完整：問題、做法、結果、結果的限制都直接寫出，不只宣告「結果見正文」。A1 允許的導覽與預告不用在摘要。沒寫而且也沒依賴的細節不算缺陷。單獨發給人看的報告摘要（executive summary）照同一條 |
+| `A14_ellipsis_recoverable` | 省略的詞要能補回來：來源在同一個單元（段落、條列的一點、圖表說明、定理）的前面，而且只有一種補法；拿不準就寫出來。五種情況（封閉列舉），各有要查的事：名稱縮短（留下的部分有沒有別的東西也叫這個）、名詞中心語省略（數詞數的是哪一組）、述語或子句省略（補回來的是整個述語嗎）、主詞省略（中間有沒有插入別的主詞，中文承前省略要特別查）、比較的對象省略（跟誰比、比什麼）。補法很明顯時傾向用短的，不必每句寫全。只是隱含、沒有確定字詞可補的內容不算省略，要寫出來 |
 
 ### 涵蓋（數字由 CI 重算，勿手改）
 
-- `academic_writing_axioms.yaml` · id · 篩選 `-` — 共 **13** 條，上表 **13** 條，未列 **0** 條
+- `academic_writing_axioms.yaml` · id · 篩選 `-` — 共 **14** 條，上表 **14** 條，未列 **0** 條
 
 每行的意思：`路徑` · 條目層級（`id`／`h2`–`h4`）· 篩選正規式（`-` ＝不篩）— 該檔符合條件的條目**共** N 條、**上表**列 M 條、**未列** N−M 條。`.github/workflows/validate.yml` 會重算這三個數並比對：**刪掉表中一列、少算一條、或把某列歸給錯的檔案，都會紅燈**。
 
