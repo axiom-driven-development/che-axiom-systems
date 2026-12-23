@@ -57,6 +57,11 @@ meta:
     A10 (the text states what is needed; it does not ask a question and
     answer it itself) was added on 2026-12-10 at the author's request; his
     words are quoted in the entry's rationale.
+    A13 (an abstract is self-contained), A14 (words are left out only
+    where they can be put back in one way) and A15 (an article in Chinese
+    for readers in Taiwan uses the terms used in Taiwan) were added on 2026-12-23 at the
+    author's request; his words are quoted in the rationales of A13 and
+    A14.
 
 # Primitive terms — undefined concepts that form the foundation
 primitives:
@@ -101,6 +106,11 @@ axioms:
       specific axiom this one generalizes, not a parent domain. Inheritance
       runs the other way: this axiom applies to mathematical articles as it
       stands.
+    narrowed_by: |
+      A13_abstract_self_contained (added 2026-12-23). In an abstract the two
+      permitted forward pointers, the roadmap and the promissory note, are
+      not available: its reader may hold the abstract and nothing after it.
+      Sentences outside the abstract are not affected.
 
     statement_natural: |
       In a scholarly article of any discipline, a sentence may depend only on
@@ -1779,3 +1789,457 @@ axioms:
           Without the pointer the restriction would be a choice with no
           reason given, case (2)(b). The pointer is a promissory note
           under A1 and is needed here. (Constructed for this axiom.)
+
+  - id: "A13_abstract_self_contained"
+    name: "An abstract is self-contained"
+    one_liner: "A reader who has only the abstract can understand every sentence of it and knows what the article found. It leans on nothing given only in the body, and it states the findings instead of announcing them."
+    statement_natural: |
+      The abstract is read by people who may never open the article: in a
+      database, in a list of search results, on the first page of a
+      document someone has only a minute for. It is therefore written to
+      be read alone. This asks two things.
+
+      (1) Understood alone. Everything a sentence of the abstract needs
+          is in the abstract or already known to its intended readers.
+          Five kinds of dependence on the body are defects (closed list;
+          a sixth is not added by analogy): (a) a term, name or
+          abbreviation used in a sense the body gives; (b) a pointer to
+          a table, figure, section, equation or numbered reference in
+          the body that stands in for what it points to; (c) a number without the unit, base or date it needs
+          to be read; (d) a finding without the condition or assumption
+          it holds under, when a reader would otherwise take it more
+          widely than the article claims; (e) a comparison without what
+          is compared.
+      (2) Complete alone. The abstract says what the article asks, what
+          was done, what was found, and what limits the finding. A
+          sentence that only announces that something is in the article
+          ("results are discussed", "implications are given") does not
+          say it.
+
+      The two forward pointers A1 allows, the roadmap and the promissory
+      note, are not used in an abstract: both assume a reader who goes on
+      reading.
+
+      The remedy is to supply the missing content in a few words, or to
+      leave out the sentence that needs it when the main finding does not
+      depend on it. Sending the reader to the body is not a remedy.
+
+      Not defects: a term the intended readers know; prior work named by
+      author and year in words; a table or figure that is part of the
+      abstract itself. Detail that is left out and not leaned on is not a
+      defect either: self-contained does not mean exhaustive.
+
+      An executive summary that is handed out or read without its report
+      does the same work as an abstract and is written by this axiom. When
+      the summary is bound with its report, a sentence that is already
+      complete may be followed by a locator ("see Section 3", linked in
+      the electronic version). The test is deletion: without the locator
+      the sentence must still say all it said. The abstract of an article
+      carries no such locator, because it is printed apart from the body.
+    statement_formal: |
+      Let Abs be the sentences of the abstract, Body the rest of the
+      article, R the intended readers, and Needs(s) as in A1.
+        Closed(Abs)    ⟺  ∀ s ∈ Abs, ∀ x ∈ Needs(s):
+                             intro(x) ∈ Abs ∨ Known(R, x)
+        Complete(Abs)  ⟺  ∀ c ∈ {question, approach, main finding,
+                             limit of the finding}:
+                             ∃ s ∈ Abs that states the content of c
+                             (announcing that Body holds c is not
+                             stating it)
+      Axiom:   Closed(Abs) ∧ Complete(Abs).
+      A1's exceptions E1 and E2 do not apply to s ∈ Abs, except that in
+      a summary bound with its report a locator ℓ may be added to s when
+      s without ℓ already satisfies Closed and states the same content.
+      Remedy for x with intro(x) ∈ Body:  supply x in Abs, or delete s
+      when no component of Complete(Abs) rests on s.
+    rationale: |
+      A1 reasons about a reader who holds a prefix of the article and
+      will read on. The reader of an abstract often holds the abstract
+      and nothing else, so what A1 lets the text postpone is, for this
+      reader, never supplied.
+      The author does not see the gap, because the author knows the body.
+      The defect is common after revision: the abstract is shortened,
+      and the definition, the base of a percentage or the assumption
+      behind an estimate is what gets cut, since the body still has it.
+      Complete(Abs) is needed besides Closed(Abs): an abstract that says
+      only that results are reported leans on nothing and tells the
+      reader nothing.
+      Independence from A1. A1 permits promissory notes and roadmaps and
+      says nothing about omission; this axiom excludes both pointers from
+      the abstract and requires the findings to be stated.
+      Relation to other axioms. A4 and A5 govern the Introduction and
+      leave the abstract out of scope; an abstract states results.
+      mathematical-writing A7 (symbols enter where they are first
+      needed) is narrower and is compatible: naming an object in words is
+      the usual way to satisfy this axiom.
+      Added on 2026-12-23 at the author's request, in his words:
+        「摘要必須要self-contained，這個我覺得可以順便加入學術寫作的axiom」
+      The closed list, the completeness half and the extension to
+      executive summaries are this axiom's reading of that request; no
+      style manual was checked for it.
+    violations:
+      - description: "Terms, an assumption and a table that only the body supplies"
+        content: |
+          Abstract. Under the baseline scenario, the pooled arrangement
+          costs 40% less for heavy users (see Table 6).
+        explanation: |
+          The reader cannot tell what the baseline scenario assumes, what
+          is pooled, who counts as a heavy user, or what the 40% is
+          measured against, and Table 6 is not in the abstract: kinds
+          (a), (b), (d) and (e). (Constructed for this axiom.)
+      - description: "Findings announced, not stated"
+        content: |
+          Abstract. We compare two ways of scheduling clinic visits. The
+          results are reported and their implications are discussed.
+        explanation: |
+          Every sentence can be understood, but the reader learns neither
+          what was found nor what limits it, so Complete(Abs) fails.
+          (Constructed for this axiom.)
+    compliant:
+      - description: "The same finding with its terms, base and assumption supplied"
+        content: |
+          Abstract. We compare the yearly cost of buying one software
+          licence per person with that of one licence shared by a team of
+          five. For staff who use the software every day, sharing costs
+          40% less than individual licences, assuming that no two members
+          of a team need it at the same hour.
+        explanation: |
+          What is compared, who the finding is about, the base of the
+          percentage and the assumption are all in the abstract, in a few
+          words each. The scenario's other details stay in the body, and
+          nothing here leans on them. (Constructed for this axiom.)
+      - description: "Findings and their limit stated"
+        content: |
+          Abstract. We compare two ways of scheduling clinic visits, by
+          fixed slots and by arrival order. In a simulation of one
+          clinic, fixed slots shortened the average wait from 40 to 25
+          minutes; the simulation does not include missed appointments.
+        explanation: |
+          Question, approach, finding and limit are each stated, so a
+          reader who stops here knows what the article found and how far
+          it reaches. (Constructed for this axiom.)
+
+  - id: "A14_ellipsis_recoverable"
+    name: "Words are left out only where the reader can put them back in one way"
+    one_liner: "A repeated word or part of a name may be left out when its source stands earlier in the same unit and only one filling fits; otherwise it is written. Five situations (closed): a shortened name, a missing head noun, a missing predicate or clause, a missing subject, a missing standard of comparison. Where the filling is plain, writing everything out again in every sentence is not asked for."
+    statement_natural: |
+      Ellipsis here means leaving out words that the text has already
+      given and that the reader is expected to put back. The general rule
+      is the same in every situation; what has to be checked differs.
+
+      General rule. Words are left out only if both hold:
+
+      (a) Source. The words to be put back stand earlier in the same
+          unit. A unit is a paragraph, one item of a list, a caption, a
+          table note, or a statement set apart to be read alone (a
+          theorem, a definition). A new unit writes the words again at
+          its first use of them. Within one sentence the source may also
+          follow.
+      (b) One filling. Exactly one filling fits the grammar and the
+          sense, and the sentence with that filling is the claim the
+          article makes.
+
+      If either fails, the words are written. When in doubt, they are
+      written.
+
+      The five situations (closed list; a sixth is not added by analogy):
+
+      (1) Shortened name. Part of a name given in full is dropped ("the
+          clinic" for "the Northgate Community Clinic"). Check that the
+          part kept does not also fit another thing the article names,
+          in this unit or elsewhere: if two products are both called
+          Ultra, neither is shortened to Ultra. A label the author has
+          made up is not a shortened name; it is defined first.
+      (2) Missing head noun. A number, an order word or an adjective
+          stands alone ("two were excluded", "the second is slower").
+          Check which set it counts or orders: one set only.
+      (3) Missing predicate or clause ("Group B did not"; "if so";
+          "otherwise"). Check that the predicate put back is the whole
+          earlier one, with its object, time and negation, and that it
+          is true of the new subject.
+      (4) Missing subject. A clause takes over the subject of the clause
+          before it. Check that no clause in between has introduced
+          another possible subject. English allows this mainly between
+          joined clauses; Chinese allows it across sentences
+          (承前省略), so there the check is needed more often.
+      (5) Missing standard of comparison ("is faster", "costs 40%
+          less"). Check that the sentence or the one before it names one
+          thing to compare with, and one quantity.
+
+      The other side of the rule. Where (a) and (b) plainly hold, the
+      short form is preferred to repeating the full one in every
+      sentence. This side is a tendency, not a requirement: a full form
+      that is not needed makes a sentence heavy, while a missing one can
+      make it wrong. Repetition is kept where the full form is what the
+      sentence is about, as in a definition or a contrast of two names.
+
+      Outside this axiom. Content that is only implied, such as a
+      condition or an assumption the text has never stated, is not
+      ellipsis: there are no particular words to put back, and it has to
+      be stated. Omitted owners, omitted subjects of non-finite phrases
+      and omitted agents belong to A11, which applies its own test.
+      Pronouns belong to the house style.
+    statement_formal: |
+      Let e be an ellipsis of situation k ∈ {1,...,5} in sentence s of
+      unit U.
+        Fill(e)    :=  { w : w fits e in grammar and in sense, given the
+                         text up to and including s }.
+        Source(e)  ⟺  the words of the intended filling occur in U
+                       before e, or in s itself.
+        Rival₁(e)  ⟺  k = 1 and the part kept is also part of the name
+                       of another thing the article names.
+        OK(e)      ⟺  Source(e) ∧ |Fill(e)| = 1 ∧ ¬Rival₁(e)
+                       ∧ s[e := its filling] is the claim made.
+      Axiom:     e occurs in the article  ⟹  OK(e).
+      Remedy:    if ¬OK(e), write the filling in s.
+      Tendency:  if OK(e) would plainly hold and the full form is not
+                 itself the point of s, prefer the short form.
+    rationale: |
+      The writer knows the filling and so does not see that a second one
+      fits; that is why the test is run on the printed words. The unit is
+      in the rule because readers enter a text at a list item, a caption
+      or a theorem, and because a full name three paragraphs back is not
+      at hand. The two sides have different weights because their costs
+      differ: repetition is slow, a wrong filling is an error.
+
+      What the literature says, and how far it supports this axiom.
+      Kinds. Halliday and Hasan (1976, p. 142) call ellipsis
+      "substitution by zero", limit the term to structures that
+      "presuppose some preceding item, which then serves as the source of
+      the missing information" (p. 143), and divide it into nominal,
+      verbal and clausal. Condition (a) and situations (2) and (3) follow
+      them. Situations (1) and (5) are wider than their term: a shortened
+      name is still a complete noun phrase.
+      The test. Lü Shuxiang (呂叔湘, 1979) sets two conditions for
+      calling something 省略: without its context the sentence is unclear
+      until words are supplied; and the sentence so completed is one that
+      is actually said, with only one possible filling
+      (「添補的詞語只有一種可能」). Where no particular words can be fixed,
+      he says the content is implied, not omitted. Condition (b) and the
+      exclusion of implied content are taken from this. He states when a
+      sentence counts as elliptical; using it as a rule for when a writer
+      may omit is this axiom's step.
+      How short. Ariel (1990) orders referring expressions on a scale
+      from full name with a modifier, through descriptions and
+      pronouns, to gaps: the more accessible the thing is to the
+      addressee, the shorter the expression. She names four factors (pp. 28-29):
+      distance from the last mention, competition from other candidates,
+      saliency, and unity (whether both stand in the same stretch of
+      discourse). Distance and unity are the reason for the unit in (a);
+      competition is the reason for (b) and for the check in situation
+      (1). Her scale describes how speakers choose; it does not
+      prescribe.
+      Why not always in full. Gordon, Grosz and Gilliom (1993) report
+      five reading-time experiments on when a pronoun is preferable to a
+      repeated name or description, and find that one entity in each
+      utterance, the one linking it to the utterance before, is
+      preferentially realized as a pronoun. This is evidence that
+      repeating a full name is not free. It compares pronouns with
+      repeated names, not shortened names with full ones, so it supports
+      the direction of the tendency and not a rule for names.
+      What was read. Of Gordon et al., the abstract. The other three are
+      cited through later works that quote or summarize them: Halliday
+      and Hasan through Kunz, Maksymski and Steiner (2009), Ariel through
+      von Heusinger (2007), Lü through a later paper that quotes the
+      passage. The originals have not been checked; check them before
+      citing them in an article.
+
+      Relation to other axioms. A1 forbids leaning on what comes later;
+      (a) is its counterpart for words left out. A11 covers slots that
+      grammar lets stand empty and leaves the standard of a comparison
+      aside; situation (5) takes it up. In an abstract (A13) the same
+      rule holds with each item, or the single paragraph, as the unit.
+      Added on 2026-12-23 at the author's request, in his words:
+        「名稱寫全應該就是傾向，也不是完全，如果太明顯的話是可以省略」
+        「ellipsis 專門做成axiom吧，可以分別說不同狀況的 ellipsis」
+      The five situations, the unit and the checks are this axiom's
+      reading of that request.
+    violations:
+      - description: "(1) A shortened name that fits two things"
+        content: |
+          We recruited at the Northgate Community Clinic and the Eastgate
+          Community Clinic. The community clinic closed in May.
+        explanation: |
+          The part kept fits both names. Write "Northgate" or "the
+          Northgate clinic". (Constructed for this axiom.)
+      - description: "(1) The full name repeated where nothing else is in view"
+        content: |
+          We recruited at the Northgate Community Clinic. The Northgate
+          Community Clinic has four rooms, and the Northgate Community
+          Clinic opens at eight.
+        explanation: |
+          Nothing is unclear, so no condition is broken; the tendency is.
+          "The clinic" has one filling in both places. (Constructed for
+          this axiom.)
+      - description: "(2) A number that could count either of two sets"
+        content: |
+          Twelve schools and forty teachers took part. Three withdrew.
+        explanation: |
+          Three schools or three teachers. (Constructed for this axiom.)
+      - description: "(3) A predicate that can be put back in two ways"
+        content: |
+          The first group did not improve because of the training. The
+          second group did.
+        explanation: |
+          "Did" can be filled as "improved because of the training" or as
+          "improved", for whatever reason; these are different claims.
+          (Constructed for this axiom.)
+      - description: "(4) A subject dropped after another has come in (Chinese)"
+        content: |
+          研究助理寄出問卷，受試者填完後寄回，再輸入資料庫。
+        explanation: |
+          The subject of 輸入 is meant to be the assistant, but the
+          nearest one is the participants. Write 再由研究助理輸入資料庫.
+          (Constructed for this axiom.)
+      - description: "(5) A comparison with no single standard"
+        content: |
+          Method A takes 10 minutes and Method B takes 20. Method C is
+          faster.
+        explanation: |
+          Faster than A, than B, or than both. (Constructed for this
+          axiom.)
+    compliant:
+      - description: "(1) Full at first use, short after, full again in a new unit"
+        content: |
+          1. We recruited at the Northgate Community Clinic. The clinic
+             has four rooms.
+          2. Staff at the Northgate Community Clinic were interviewed in
+             June.
+        explanation: |
+          In item 1 "the clinic" has its source one sentence back and one
+          filling. Item 2 is a new unit and gives the name again.
+          (Constructed for this axiom.)
+      - description: "(2) and (3) One set, one predicate"
+        content: |
+          Forty teachers took part; three withdrew. The first group
+          improved by five points, and the second did not improve.
+        explanation: |
+          "Three" can count only teachers, and "the second" only groups.
+          The predicate is repeated in part, so its extent is fixed.
+          (Constructed for this axiom.)
+      - description: "(4) The subject carries over (Chinese)"
+        content: |
+          研究助理寄出問卷，收回後輸入資料庫。
+        explanation: |
+          No other subject comes in between, so 研究助理 is the only
+          filling for 收回 and 輸入. Repeating it would add nothing.
+          (Constructed for this axiom.)
+      - description: "(5) The standard is one sentence back"
+        content: |
+          Method A takes 20 minutes. Method B is 5 minutes faster.
+        explanation: |
+          One thing to compare with and one quantity are in view.
+          (Constructed for this axiom.)
+
+  - id: "A15_regional_terms_of_the_reader"
+    name: "An article in Chinese for readers in Taiwan uses the terms used in Taiwan"
+    one_liner: "Where Taiwan and mainland China use different words, or the same word in different senses, an article written for readers in Taiwan uses Taiwan's. The test is the term list of the field, not the writer's ear. Quotations and official names keep their own wording."
+    statement_natural: |
+      Scope: articles, reports and letters in Traditional Chinese whose
+      readers are in Taiwan. Converting the characters is not enough:
+      軟件 in traditional characters is still not the word used in Taiwan.
+
+      The axiom. Where usage in Taiwan and in mainland China differs, the
+      text uses the wording of Taiwan. Three kinds of difference (closed
+      list; a fourth is not added by analogy):
+
+      (1) Different words for the same thing: 軟體 (not 軟件), 機率 (not
+          概率), 變異數 (not 方差), 預設 (not 默認), 影片 (not 視頻).
+      (2) The same word in different senses: 質量 is mass in Taiwan, and
+          quality is 品質; 水平 is horizontal, and a level is 水準. These
+          are the dangerous ones, because the sentence still reads well
+          and says something else.
+      (3) Wording of a sentence pattern or set phrase: 透過問卷蒐集, not
+          通過問卷收集, for the means by which something is done.
+
+      The pairs above are examples, not the list. Whether a word belongs
+      here is decided by looking it up:
+
+      (a) a technical term: the list of the field in the terminology
+          database of the National Academy for Educational Research
+          (terms.naer.edu.tw), or, if the field's journals in Taiwan
+          clearly use another word, that word. Fields differ, so the
+          entry of the article's own field counts;
+      (b) an everyday word: the dictionaries of Taiwan's Ministry of
+          Education;
+      (c) if both words are in ordinary use in Taiwan, either is
+          accepted; one is chosen and kept throughout.
+
+      Not covered: quotations, which keep the wording of the source;
+      official names of institutions, laws, products and publications;
+      titles in the reference list; and passages whose subject is the
+      wording itself.
+
+      The rule is about the reader and has a mirror image: a text for
+      readers in mainland China uses the terms used there.
+    statement_formal: |
+      Let T be a text in Chinese with intended readers in region ρ, and
+      Term_ρ(c, f) the set of words used in ρ for concept c in field f.
+      For an expression e in T that stands for c:
+        Exempt(e)  ⟺  e ∈ Quotation ∪ OfficialName ∪ ReferenceTitle
+                       ∪ Mentioned (the word itself is the subject).
+      Axiom (ρ = Taiwan):
+        ¬Exempt(e)  ⟹  e ∈ Term_Taiwan(c, f).
+      In particular, if e is used in both regions for different concepts
+      (kind 2), e is read as the concept it has in Taiwan.
+      Consistency:  one e per (c, f) throughout T.
+      Remedy:  look up c in (a) or (b), and replace e.
+    rationale: |
+      A reader in Taiwan meets 方差 or 概率 as a foreign word and has to
+      translate it; with 質量 or 水平 the reader does not stop at all and
+      takes the other sense. In both cases the wording, not the content,
+      takes the attention. The writer often does not notice, because
+      search results, translated manuals and machine-generated drafts mix
+      the two usages, and character conversion leaves the words alone.
+      That is why the test is a lookup and not whether a word sounds
+      familiar.
+      The field matters: the database gives 變異數 for variance in
+      mathematics and management, and 協方差 for covariance in
+      meteorology where hydrology has 共變異數. A word is therefore not
+      wrong in itself; it is wrong for a field and a readership.
+      What was looked up. The terms for probability, variance,
+      covariance, software and default were checked in the database on
+      2026-12-23. The everyday pairs (影片, 品質, 水準, 透過) rest on
+      ordinary usage and were not checked in a dictionary for this entry.
+      Relation to other axioms. The rule is about word choice and is
+      independent of A1 to A14, which concern order, content and what may
+      be left out. The house style decides whether an English term is
+      given beside the Chinese one.
+      Added on 2026-12-23 at the author's request to keep mainland
+      Chinese vocabulary out of texts for Taiwan. The three kinds, the
+      lookup and the exemptions are this axiom's reading of that request.
+    violations:
+      - description: "(1) Terms of the other region in a methods section"
+        content: |
+          我們用軟件估計每一組的方差，默認的顯著性水平是 .05。
+        explanation: |
+          軟件, 方差, 默認 and 顯著性水平 are not the terms used in Taiwan
+          for these concepts. Every character is traditional, and the
+          sentence is still not written for the reader. (Constructed for
+          this axiom.)
+      - description: "(2) A word that has another sense in Taiwan"
+        content: |
+          訓練之後，影像的質量提高了。
+        explanation: |
+          質量 is mass in Taiwan; the sentence means quality, 品質.
+          (Constructed for this axiom.)
+      - description: "An official name altered to fit the rule"
+        content: |
+          全國科學技術名詞審定委員會編的《計算機科學技術名詞》，本文改稱
+          《電腦科學技術名詞》。
+        explanation: |
+          A title is an official name and keeps its wording; the changed
+          title cannot be found. (Constructed for this axiom.)
+    compliant:
+      - description: "The same methods sentence for readers in Taiwan"
+        content: |
+          我們用軟體估計每一組的變異數，預設的顯著水準是 .05。
+        explanation: |
+          The terms are those used in Taiwan. (Constructed for this
+          axiom.)
+      - description: "A quotation keeps its wording, and the text keeps its own"
+        content: |
+          該手冊寫道：「默認值為 0.05。」本文沿用這個預設值。
+        explanation: |
+          默認 stands in a quotation and is not changed; the author's own
+          sentence uses 預設. (Constructed for this axiom.)
