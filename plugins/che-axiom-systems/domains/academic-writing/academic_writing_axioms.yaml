@@ -57,9 +57,11 @@ meta:
     A10 (the text states what is needed; it does not ask a question and
     answer it itself) was added on 2026-12-10 at the author's request; his
     words are quoted in the entry's rationale.
-    A13 (an abstract is self-contained) and A14 (words are left out only
-    where they can be put back in one way) were added on 2026-12-23 at the
-    author's request; his words are quoted in the entries' rationales.
+    A13 (an abstract is self-contained), A14 (words are left out only
+    where they can be put back in one way) and A15 (an article in Chinese
+    for readers in Taiwan uses the terms used in Taiwan) were added on 2026-12-23 at the
+    author's request; his words are quoted in the rationales of A13 and
+    A14.
 
 # Primitive terms — undefined concepts that form the foundation
 primitives:
@@ -2121,3 +2123,116 @@ axioms:
         explanation: |
           One thing to compare with and one quantity are in view.
           (Constructed for this axiom.)
+
+  - id: "A15_regional_terms_of_the_reader"
+    name: "An article in Chinese for readers in Taiwan uses the terms used in Taiwan"
+    one_liner: "Where Taiwan and mainland China use different words, or the same word in different senses, an article written for readers in Taiwan uses Taiwan's. The test is the term list of the field, not the writer's ear. Quotations and official names keep their own wording."
+    statement_natural: |
+      Scope: articles, reports and letters in Traditional Chinese whose
+      readers are in Taiwan. Converting the characters is not enough:
+      軟件 in traditional characters is still not the word used in Taiwan.
+
+      The axiom. Where usage in Taiwan and in mainland China differs, the
+      text uses the wording of Taiwan. Three kinds of difference (closed
+      list; a fourth is not added by analogy):
+
+      (1) Different words for the same thing: 軟體 (not 軟件), 機率 (not
+          概率), 變異數 (not 方差), 預設 (not 默認), 影片 (not 視頻).
+      (2) The same word in different senses: 質量 is mass in Taiwan, and
+          quality is 品質; 水平 is horizontal, and a level is 水準. These
+          are the dangerous ones, because the sentence still reads well
+          and says something else.
+      (3) Wording of a sentence pattern or set phrase: 透過問卷蒐集, not
+          通過問卷收集, for the means by which something is done.
+
+      The pairs above are examples, not the list. Whether a word belongs
+      here is decided by looking it up:
+
+      (a) a technical term: the list of the field in the terminology
+          database of the National Academy for Educational Research
+          (terms.naer.edu.tw), or, if the field's journals in Taiwan
+          clearly use another word, that word. Fields differ, so the
+          entry of the article's own field counts;
+      (b) an everyday word: the dictionaries of Taiwan's Ministry of
+          Education;
+      (c) if both words are in ordinary use in Taiwan, either is
+          accepted; one is chosen and kept throughout.
+
+      Not covered: quotations, which keep the wording of the source;
+      official names of institutions, laws, products and publications;
+      titles in the reference list; and passages whose subject is the
+      wording itself.
+
+      The rule is about the reader and has a mirror image: a text for
+      readers in mainland China uses the terms used there.
+    statement_formal: |
+      Let T be a text in Chinese with intended readers in region ρ, and
+      Term_ρ(c, f) the set of words used in ρ for concept c in field f.
+      For an expression e in T that stands for c:
+        Exempt(e)  ⟺  e ∈ Quotation ∪ OfficialName ∪ ReferenceTitle
+                       ∪ Mentioned (the word itself is the subject).
+      Axiom (ρ = Taiwan):
+        ¬Exempt(e)  ⟹  e ∈ Term_Taiwan(c, f).
+      In particular, if e is used in both regions for different concepts
+      (kind 2), e is read as the concept it has in Taiwan.
+      Consistency:  one e per (c, f) throughout T.
+      Remedy:  look up c in (a) or (b), and replace e.
+    rationale: |
+      A reader in Taiwan meets 方差 or 概率 as a foreign word and has to
+      translate it; with 質量 or 水平 the reader does not stop at all and
+      takes the other sense. In both cases the wording, not the content,
+      takes the attention. The writer often does not notice, because
+      search results, translated manuals and machine-generated drafts mix
+      the two usages, and character conversion leaves the words alone.
+      That is why the test is a lookup and not whether a word sounds
+      familiar.
+      The field matters: the database gives 變異數 for variance in
+      mathematics and management, and 協方差 for covariance in
+      meteorology where hydrology has 共變異數. A word is therefore not
+      wrong in itself; it is wrong for a field and a readership.
+      What was looked up. The terms for probability, variance,
+      covariance, software and default were checked in the database on
+      2026-12-23. The everyday pairs (影片, 品質, 水準, 透過) rest on
+      ordinary usage and were not checked in a dictionary for this entry.
+      Relation to other axioms. The rule is about word choice and is
+      independent of A1 to A14, which concern order, content and what may
+      be left out. The house style decides whether an English term is
+      given beside the Chinese one.
+      Added on 2026-12-23 at the author's request to keep mainland
+      Chinese vocabulary out of texts for Taiwan. The three kinds, the
+      lookup and the exemptions are this axiom's reading of that request.
+    violations:
+      - description: "(1) Terms of the other region in a methods section"
+        content: |
+          我們用軟件估計每一組的方差，默認的顯著性水平是 .05。
+        explanation: |
+          軟件, 方差, 默認 and 顯著性水平 are not the terms used in Taiwan
+          for these concepts. Every character is traditional, and the
+          sentence is still not written for the reader. (Constructed for
+          this axiom.)
+      - description: "(2) A word that has another sense in Taiwan"
+        content: |
+          訓練之後，影像的質量提高了。
+        explanation: |
+          質量 is mass in Taiwan; the sentence means quality, 品質.
+          (Constructed for this axiom.)
+      - description: "An official name altered to fit the rule"
+        content: |
+          全國科學技術名詞審定委員會編的《計算機科學技術名詞》，本文改稱
+          《電腦科學技術名詞》。
+        explanation: |
+          A title is an official name and keeps its wording; the changed
+          title cannot be found. (Constructed for this axiom.)
+    compliant:
+      - description: "The same methods sentence for readers in Taiwan"
+        content: |
+          我們用軟體估計每一組的變異數，預設的顯著水準是 .05。
+        explanation: |
+          The terms are those used in Taiwan. (Constructed for this
+          axiom.)
+      - description: "A quotation keeps its wording, and the text keeps its own"
+        content: |
+          該手冊寫道：「默認值為 0.05。」本文沿用這個預設值。
+        explanation: |
+          默認 stands in a quotation and is not changed; the author's own
+          sentence uses 預設. (Constructed for this axiom.)
