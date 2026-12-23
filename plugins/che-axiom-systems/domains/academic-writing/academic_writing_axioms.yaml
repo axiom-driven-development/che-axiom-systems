@@ -1805,7 +1805,7 @@ axioms:
           a sixth is not added by analogy): (a) a term, name or
           abbreviation used in a sense the body gives; (b) a pointer to
           a table, figure, section, equation or numbered reference in
-          the body; (c) a number without the unit, base or date it needs
+          the body that stands in for what it points to; (c) a number without the unit, base or date it needs
           to be read; (d) a finding without the condition or assumption
           it holds under, when a reader would otherwise take it more
           widely than the article claims; (e) a comparison without what
@@ -1830,7 +1830,12 @@ axioms:
       defect either: self-contained does not mean exhaustive.
 
       An executive summary that is handed out or read without its report
-      does the same work as an abstract and is written by this axiom.
+      does the same work as an abstract and is written by this axiom. When
+      the summary is bound with its report, a sentence that is already
+      complete may be followed by a locator ("see Section 3", linked in
+      the electronic version). The test is deletion: without the locator
+      the sentence must still say all it said. The abstract of an article
+      carries no such locator, because it is printed apart from the body.
     statement_formal: |
       Let Abs be the sentences of the abstract, Body the rest of the
       article, R the intended readers, and Needs(s) as in A1.
@@ -1842,7 +1847,9 @@ axioms:
                              (announcing that Body holds c is not
                              stating it)
       Axiom:   Closed(Abs) ∧ Complete(Abs).
-      A1's exceptions E1 and E2 do not apply to s ∈ Abs.
+      A1's exceptions E1 and E2 do not apply to s ∈ Abs, except that in
+      a summary bound with its report a locator ℓ may be added to s when
+      s without ℓ already satisfies Closed and states the same content.
       Remedy for x with intro(x) ∈ Body:  supply x in Abs, or delete s
       when no component of Complete(Abs) rests on s.
     rationale: |
