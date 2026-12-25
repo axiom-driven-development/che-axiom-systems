@@ -430,6 +430,12 @@ axioms:
       It does not govern a spoken script, which is heard once and cannot be
       reread; the script of a talk is in scope here.
 
+      Relation to T3_recurring_anchor: this axiom concerns the main result of
+      the talk. A talk with several research questions says its main result in
+      one sentence when the questions are first stated; the answer to each
+      question may still be revealed in turn, each time the question slide
+      returns, as T3 describes.
+
     statement_formal: |
       ∀talk T, Precedes(Question(T), Answer(T))
       ∧ Adjacent(Question(T), Answer(T))
