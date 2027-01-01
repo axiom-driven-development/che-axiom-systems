@@ -62,6 +62,15 @@ meta:
     for readers in Taiwan uses the terms used in Taiwan) were added on 2026-12-23 at the
     author's request; his words are quoted in the rationales of A13 and
     A14.
+    A16 (what the article says it will do is done or withdrawn), A17 (a
+    claim is carried by its grounds), A18 (no two statements conflict),
+    A19 (true, traceable, cited for what it says) and A20 (content in the
+    section of its role) were added on 2026-12-31 (#70). The five
+    principles are the groups commitment, support, consistency, truth and
+    placement of the obligations table of the `propositions` plugin
+    (ManuscriptTools/manuscript-tools); its group completeness is a state
+    of the work, not a principle of writing, and has no axiom here. The
+    wording is a draft for the maintainer to review.
 
 # Primitive terms — undefined concepts that form the foundation
 primitives:
@@ -2243,3 +2252,694 @@ axioms:
         explanation: |
           默認 stands in a quotation and is not changed; the author's own
           sentence uses 預設. (Constructed for this axiom.)
+
+  - id: "A16_commitment_kept"
+    name: "What the article tells the reader it will do is done, or is withdrawn in so many words"
+    one_liner: "Every question, aim, hypothesis, plan, announcement and concern raised for later use is closed later in the article: done, answered, reported whichever way it came out, or said to be withdrawn or left open. Silence closes nothing. An announcement of what comes next is kept in the same section or the next one."
+    statement_natural: |
+      A commitment is a sentence that leads the reader to expect
+      something later in the article. There are five kinds (closed list;
+      a sixth is not added by analogy):
+
+      (1) a question or an aim the article takes up ("this article asks
+          whether ...", "our aim is to ...");
+      (2) a hypothesis put forward to be tested;
+      (3) a plan: the parts the article or a section says it will have,
+          each part being one commitment;
+      (4) an announcement of what comes next or at a named place ("we
+          now turn to ...", "Section 5 shows ...");
+      (5) a concern or condition laid out as one the text will come back
+          to.
+
+      The axiom. Every commitment is closed by a later sentence, in one
+      of four ways (closed list):
+
+      (a) done: the thing is there;
+      (b) answered: the question gets its answer, and "the data do not
+          decide it" is an answer;
+      (c) reported: the outcome of the test is given, whether it favours
+          the hypothesis or not;
+      (d) withdrawn or left open: the article says that it does not do
+          the thing or does not answer the question. The third kind of
+          question in A10 is closed in this way.
+
+      The closing sentence lets the reader recognize which commitment it
+      closes. Where the announcement names a place, it is kept at that
+      place; where it names none, it is kept in the same section or the
+      next one. The other kinds have no limit of distance.
+
+      The test. List the commitments. For each, point to the sentence
+      that closes it. A commitment with no such sentence is a defect,
+      also when the author knows the answer or thinks it unimportant.
+
+      The remedy is to close the commitment, or to delete the sentence
+      that made it when nothing else in the article and no published plan
+      rests on it.
+
+      Not commitments: a definition or a notation, which promises
+      nothing; a suggestion of work for others; and a question that the
+      sentence raising it already says the article does not answer.
+    statement_formal: |
+      Let K be the commitments of the article. For k ∈ K let open(k) be
+      the index of the sentence that makes it, and kind(k) ∈ {question or
+      aim, hypothesis, plan item, announcement, concern} (closed).
+        Closes(s_j, k)  ⟺  j > open(k) ∧ s_j does one of {Done, Answered,
+                            Reported, WithdrawnOrLeftOpen} for k (closed)
+                            ∧ s_j lets the reader recognize k.
+      Axiom:   ∀ k ∈ K, ∃ s_j: Closes(s_j, k); and if kind(k) =
+               announcement, such an s_j stands
+                 at the place k names,               if it names one;
+                 in section(open(k)) or the next,    otherwise.
+      Remedy:  add s_j, or delete the sentence at open(k) if no other
+               sentence and no published plan rests on it.
+      Independence: A1 constrains Needs(s); a commitment that is never
+      closed leaves every Needs(s) as it was.
+    rationale: |
+      A reader who is told that something will come holds a place open for
+      it and reads on with it in mind. When it does not come, the reader
+      cannot tell whether it was missed, dropped or found to fail, and a
+      failed test that is passed over in silence is the case the reader most
+      needs to hear about. The author does not notice, because the promise
+      was made in an early draft and the work changed after it. Withdrawal
+      is allowed because plans do change; it has to be said, because only
+      the author knows it.
+      Relation to other axioms. A1 says that a promissory note is permitted,
+      and A12 when a distant one is worth writing; neither says that it is
+      paid. This axiom does. A2 asks that a question stand before what
+      answers it; this axiom that what answers it come. A10 leaves an open
+      question alone; this axiom says what makes it a question left open and
+      not one forgotten. An abstract makes no commitment, since A13 has it
+      state what was found.
+      It breaks alone. In the first violation below every term is supplied
+      before its use (A1), each element is called for (A2), the claims made
+      are supported (A17), agree (A18), are stipulated to be true (A19) and
+      stand in their sections (A20); only the second question is dropped.
+      Origin. Added on 2026-12-31 (#70). The principle is the group
+      `commitment` of the obligations table of the `propositions` plugin
+      (ManuscriptTools/manuscript-tools). The wording, the closed lists and
+      the limit for an announcement are a draft for the maintainer to
+      review; they are not his words, and no style manual was checked.
+    violations:
+      - description: "Two questions are asked and one is answered"
+        content: |
+          §1. This article asks whether later closing brings more visits
+          to branch libraries, and whether the added visits come from
+          people who are new to the library.
+          §3. Ten branches were chosen by lot to close at nine. They had
+          14% more visits than the ten that closed at six (95% CI 9% to
+          19%).
+          §4. Later closing raised the number of visits.
+        explanation: |
+          Stipulated: the article ends without a word on who the added
+          visitors were. The first question is answered; the second is
+          still open to a reader who has reached the end. (Constructed
+          for this axiom; it is not taken from a manuscript.)
+      - description: "An announcement kept three sections later"
+        content: |
+          §3 (ends). Two branches differ from the rest, and we now turn
+          to them.
+          §4. The visitor survey was sent to all twenty branches. [...]
+          §6. The two branches that differ are both next to a station.
+        explanation: |
+          "Now" names no later place, so the reader looks for the two
+          branches in §3 or §4 and finds something else. The remedy is to
+          move the passage, or to write the announcement where §6 begins.
+          (Constructed for this axiom.)
+    compliant:
+      - description: "The second question is closed by saying that it stays open"
+        content: |
+          §4. Later closing raised the number of visits. Whether the
+          added visits came from people new to the library stays open: the
+          door counters do not record who comes in.
+        explanation: |
+          The first question is answered (b), and the second is left open
+          in so many words (d), with the reason. (Constructed for this
+          axiom.)
+      - description: "A planned comparison is withdrawn"
+        content: |
+          §2. The registered plan included a comparison between
+          districts. It was not made, because only one district had more
+          than two branches.
+        explanation: |
+          The plan is public, so a reader may look for the comparison.
+          The sentence says that there is none and why. (Constructed for
+          this axiom.)
+
+  - id: "A17_claim_carried_by_grounds"
+    name: "A claim is carried by the grounds the article gives for it, and is no stronger than they are"
+    one_liner: "Taking the grounds as the article states them, a reader who accepts them all has reason to accept the claim as strongly as it is made. A claim that has grounds fails in four ways (closed): a step is missing, the claim is stronger than the grounds, a comparison is claimed that was not made, separate effects are claimed that the grounds do not separate."
+    statement_natural: |
+      The grounds of a claim are what the article offers for it: other
+      statements of the article, a result, a table or a figure, a cited
+      work, an argument. They may stand before the claim, beside it, or in
+      another section; for a claim of the abstract they are in the body.
+
+      The axiom. Every claim has grounds in the article, and the grounds
+      carry it: they give reason, by the kinds of inference the field
+      accepts, for all that the claim asserts and as firmly as it asserts
+      it.
+
+      The test. Write down the grounds given for the claim, as the
+      article states them, and nothing the author knows besides. Ask
+      whether a reader who accepts them has reason to accept the claim as
+      it is worded. The test takes the grounds as given; whether they are
+      themselves true is A19's matter.
+
+      A claim with no grounds fails. A claim that has grounds fails in
+      four ways (closed list; a fifth is not added by analogy):
+
+      (1) Missing step. The claim follows only with a further premise or
+          inference that the article does not state and the intended
+          readers would not supply at once.
+      (2) Too strong. The claim is more certain, wider or of another kind
+          than its grounds: "shows" for "suggests", all cases for the
+          cases studied, a cause for an association, an estimate for a
+          description (a difference seen in a sample or a plot, stated as
+          the size of an effect in the population).
+      (3) Comparison not made. One thing is said to be larger, better or
+          different, and the grounds treat each alone. That one effect was
+          detected and another was not is no comparison of the two.
+      (4) Parts not separated. Two things are each credited with an
+          effect, and the grounds only have them together.
+
+      Three kinds of statement need no grounds (closed list): (a) a
+      stipulation, such as a definition, a convention or a choice of
+      design; (b) what is put forward as an assumption, a hypothesis, a
+      conjecture or a question, as long as it is treated as that; (c)
+      what the intended readers accept without a source.
+
+      The remedy is to state the missing step, to make the comparison, to
+      add grounds, or to lower the claim to what the grounds carry.
+    statement_formal: |
+      Let Claims be the statements the article asserts, without the
+      closed set Exempt = {stipulation, put forward as unproved, accepted
+      by R}, R the intended readers. For c ∈ Claims let G(c) be the
+      grounds the article gives for c, taken as the article states them,
+      and ⊢ the inferences that the article's field accepts.
+      Axiom:   ∀ c ∈ Claims:  G(c) ≠ ∅  ∧  G(c) ⊢ c, with c taken at its
+               stated certainty, scope and kind, and each step of the
+               inference stated or supplied at once by R.
+      Failure with G(c) ≠ ∅ is one of (closed):
+        Missing:     G(c) ⊬ c, but G(c) ∪ {p} ⊢ c for some p not stated
+        TooStrong:   G(c) ⊢ c′ for a weaker c′, not c
+        NotCompared: c relates x and y; G(c) treats x and y apart
+        NotSeparated: c assigns effects to x and to y; G(c) has only
+                     x and y together
+      Remedy:  add p, a comparison or grounds to G(c), or replace c by c′.
+      Independence: G(c) is taken as stated, so truth (A19) is not
+      assumed, and a true c with G(c) ⊬ c still fails.
+    rationale: |
+      The reader of an article is asked to believe things on the grounds it
+      gives. If a claim goes beyond them, the reader either takes over a
+      belief that nothing supports, or finds the gap and stops trusting the
+      claims that are supported. The author does not see the gap, because
+      the author knows more than the page says, and may well believe the
+      stronger wording. The wording also grows on the way from the results
+      to the discussion and the abstract, where the qualifications are
+      shortened away.
+      Relation to other axioms. A1 asks that a sentence can be understood
+      from what precedes it; a claim can be understood and have nothing to
+      carry it. A5 asks the Introduction to state a known failure of a
+      source's support before the question relies on it. This axiom is
+      wider, for it holds for every claim in every section; A5 adds when and
+      where the failure is told. A7's demand of evidence for an error found
+      in another work is a case of this axiom. A8 and A12 decide where the
+      grounds stand and when a pointer to them is written; A9 how a source
+      is printed. `academic-presentation` A8_honest_framing asks the same of
+      the results of a talk; here it is asked of every claim of an article.
+      Under which conditions data identify a cause is a matter of
+      `statistics` (Theorem DS5); this axiom only asks that the claim stay
+      within what they identify.
+      It breaks alone. In the first violation below the two intervals are
+      stipulated to be right and traced, and the last sentence to be true by
+      luck (A19); nothing conflicts (A18), and each sentence stands in its
+      section (A20). The last sentence still goes beyond the intervals.
+      Origin. Added on 2026-12-31 (#70). The principle is the group
+      `support` of the obligations table of the `propositions` plugin
+      (ManuscriptTools/manuscript-tools). The wording and the closed lists
+      are a draft for the maintainer to review; they are not his words, and
+      no style manual was checked.
+    violations:
+      - description: "(3) Two effects are estimated, their difference is not, and it is claimed"
+        content: |
+          §3. Later closing raised visits by 8% at branches with a café
+          (95% CI 2% to 14%). At branches without a café the change was
+          3% (95% CI −3% to 9%).
+          §4. Later closing therefore works better at branches with a
+          café than at branches without one.
+        explanation: |
+          Each interval concerns one kind of branch. The intervals
+          overlap widely, and no estimate of the difference is given, so
+          the comparison in §4 has no grounds. (Constructed for this
+          axiom; it is not taken from a manuscript.)
+      - description: "(1) A step is missing"
+        content: |
+          The desk receives 40 visitors an hour. One clerk is therefore
+          enough.
+        explanation: |
+          The conclusion needs the time that a visitor takes, which is
+          not stated. (Constructed for this axiom.)
+      - description: "(2) A cause is claimed on an association (Chinese)"
+        content: |
+          借書較多的學生成績也較高，可見多借書能提高成績。
+        explanation: |
+          The grounds are that the two go together; the claim is that one
+          raises the other. The grounds carry only 借書較多的學生成績也
+          較高，但這項資料看不出是不是借書造成的. (Constructed for this
+          axiom.)
+    compliant:
+      - description: "The comparison is made, and the claim is lowered to it"
+        content: |
+          §3. [The two estimates as above.] The difference between the
+          two kinds of branch was 5 percentage points (95% CI −3.5 to 13.5).
+          §4. The data do not settle whether later closing works better
+          at branches with a café.
+        explanation: |
+          The difference is estimated, and the claim says what the
+          interval allows. (Constructed for this axiom.)
+      - description: "The missing step is stated"
+        content: |
+          The desk receives 40 visitors an hour, and a visitor takes one
+          minute on average. The visitors of an hour thus take 40 minutes
+          of a clerk's time, so one clerk has time for all of them, though
+          a queue can form when several arrive together.
+        explanation: |
+          The premise is there, and the conclusion is as strong as an
+          average allows. (Constructed for this axiom.)
+
+  - id: "A18_no_two_statements_conflict"
+    name: "No two statements of the article conflict"
+    one_liner: "Across sections, abstract, tables, figures and notes, one thing has one value, one definition and one role, and no sentence denies another. Four kinds of conflict (closed). A change of convention is announced where it happens. The reader needs only the article to find a conflict."
+    statement_natural: |
+      Two statements conflict when a reader who gives the words the
+      meaning the article gives them cannot accept both. There are four
+      kinds (closed list; a fifth is not added by analogy):
+
+      (1) Denial: one statement says what the other says is not so.
+      (2) Two values: one quantity is given two values.
+      (3) Two definitions: one term or symbol is given two meanings.
+      (4) Two roles: one thing is given two functions in the argument
+          that do not go together, such as an assumption that is later
+          counted as a finding, or a variable that is the outcome in one
+          analysis and is adjusted for in another as if it came before
+          the treatment.
+
+      The axiom. No two statements of the article conflict, wherever they
+      stand: the abstract, the text, headings, tables, figures, captions,
+      notes, appendices and supplementary material.
+
+      Three things are not conflicts (closed list):
+
+      (a) a statement the article reports as another's, or supposes for
+          the sake of an argument, against one it makes itself;
+      (b) two values that are the same value rounded differently;
+      (c) statements on the two sides of an announced change. A change of
+          a definition, a symbol, a sample or a unit is announced where it
+          happens: the sentence says what changes and from where on.
+          Announced only later, it is not an exception.
+
+      The test. For each quantity, term, symbol and variable, collect
+      every place where it occurs and read them side by side. Tables,
+      figures and the abstract are collected too, since a correction made
+      in the text often does not reach them.
+
+      The remedy is to find out which statement is right and to correct
+      the other everywhere it occurs, to give two different things two
+      names, or to announce the change.
+
+      Outside this axiom. Two names for one thing are a matter of the
+      house style (apa7-style A1_clarity, consistent terminology) and, for
+      regional words, of A15.
+    statement_formal: |
+      Let St be the statements of the article in all its parts, each read
+      with the meanings the article gives its words.
+        Conflict(s, t)  ⟺  the pair is of a kind in {Denial, TwoValues,
+                            TwoDefinitions, TwoRoles} (closed)
+                            ∧ ¬Exempt(s, t).
+        Exempt(s, t)    ⟺  one of s, t is reported as another's or
+                            supposed for argument; or both values are
+                            roundings of one value; or a change u of the
+                            convention is announced at the place where it
+                            happens, and s and t stand on the two sides
+                            of u (closed).
+      Axiom:   ¬∃ s, t ∈ St: Conflict(s, t).
+      Remedy:  correct s or t wherever it occurs, or give the two things
+               two names, or add u.
+      Independence from A19: Conflict is a relation between two
+      statements as printed. It can hold when each is true in the sense
+      its author had in mind, and a single false value repeated
+      everywhere gives no conflict.
+    rationale: |
+      A reader who meets two values for one quantity cannot use either, and
+      cannot tell which other numbers of the article have the same fault.
+      With two definitions the reader often does not notice, and carries the
+      first into the passage that uses the second. The author does not see
+      either, because the parts were written at different times and are
+      seldom read side by side.
+      Relation to other axioms. A19 asks whether a statement agrees with the
+      world and its source; this axiom whether it agrees with the rest of
+      the article. A flat denial of a fact breaks both, since one of the two
+      statements is then false, but the reader finds it here without leaving
+      the article. A13 asks the abstract to be understood alone; that its
+      numbers are those of the body is asked here. A15 asks for one word per
+      concept; kind (3) is the reverse, one word for two concepts.
+      It breaks alone. In the first violation below both sentences are
+      stipulated to be true with the definition each carries, and traced
+      (A19), and each is supported (A17); nothing leans on what comes later
+      (A1).
+      Origin. Added on 2026-12-31 (#70). The principle is the group
+      `consistency` of the obligations table of the `propositions` plugin
+      (ManuscriptTools/manuscript-tools). The wording and the closed lists
+      are a draft for the maintainer to review; they are not his words, and
+      no style manual was checked.
+    violations:
+      - description: "(3) One term with two definitions (Chinese)"
+        content: |
+          第二節：本文所稱的「常客」，是每週至少來館一次的讀者。
+          第五節：受訪者中有 35% 是常客，也就是每月至少來館兩次的讀者。
+        explanation: |
+          Someone who comes twice a month is a 常客 in 第五節 and not in
+          第二節. A reader who has kept the first definition misreads the
+          35%. (Constructed for this axiom; it is not taken from a
+          manuscript.)
+      - description: "(2) One quantity with two values, in the text and in a table"
+        content: |
+          §2. We received 412 visit records and excluded 14 without a
+          closing time. The sample is the remaining 398 visits.
+          Table 1. Characteristics of the sample (N = 412).
+        explanation: |
+          "The sample" has 398 visits in §2 and 412 in Table 1. The table
+          was made before the exclusion. (Constructed for this axiom.)
+    compliant:
+      - description: "The two values belong to two things, each named"
+        content: |
+          §2. We received 412 visit records and excluded 14 without a
+          closing time. The sample is the remaining 398 visits.
+          Table 1. Characteristics of the 412 records received and of the
+          398 visits in the sample.
+        explanation: |
+          Both numbers stay, and each has its own name. (Constructed for
+          this axiom.)
+      - description: "A change of convention is announced where it happens"
+        content: |
+          §5. The survey asked only about the past month. In this section,
+          therefore, a regular visitor is someone who came at least twice
+          in that month, and not, as in Section 2, at least once a week.
+          By this definition, 35% of the respondents are regular visitors.
+        explanation: |
+          The reader learns of the change before the number that depends
+          on it, and learns how far it reaches: exception (c).
+          (Constructed for this axiom.)
+
+  - id: "A19_true_and_traceable"
+    name: "What the article states is true, and its numbers, figures and citations can be traced"
+    one_liner: "Every statement of fact is so; every number, figure and citation has a source that the article lets the reader identify; a work is cited only for what it says. What could not be traced is left out, or is said to be untraced. A9 says where a locator is written down; this axiom says that there has to be something to locate."
+    statement_natural: |
+      The axiom has three parts.
+
+      (1) True. What the article states as a fact is so. An assumption, a
+          hypothesis or a view reported as another's is held only to what
+          it states: that it is assumed, put forward, or held by the
+          person named.
+      (2) Traceable. Every number and every figure has a source, and the
+          article lets the reader see which. The sources are a closed list
+          (a fifth is not added by analogy): (a) the article's own data,
+          model or derivation, or arithmetic on numbers that have a
+          source; (b) a cited work; (c) a choice of the author's, such as
+          a design value, or a drawing that says it is schematic; (d)
+          what the intended readers accept without a source, such as the
+          number of days in a week.
+      (3) Cited for what it says. A cited work exists, and it says what
+          the sentence takes from it: not something near it, something
+          stronger, or something the author remembers from elsewhere.
+
+      What cannot be traced is handled in one of two ways (closed list):
+      it is left out, with whatever rests on it; or it is mentioned as
+      untraced, in so many words, and nothing rests on it.
+
+      The test. For each number, figure and citation, a reader asks where
+      it comes from and finds the answer in the article. The author goes
+      one step further: open that source, the output or the work itself,
+      and compare. Remembering it is not a comparison.
+
+      Evidence that appears after the article may show a statement to be
+      false. The article is then corrected; this axiom does not ask the
+      author to have known it.
+    statement_formal: |
+      Let Facts be the statements the article makes as facts, Items its
+      numbers and figures, and Cit its pairs (s, W), where s takes
+      something from the work W.
+        True:       ∀ s ∈ Facts: s holds.
+        Traceable:  ∀ x ∈ Items: ∃ src(x) ∈ {own data, model, derivation
+                    or arithmetic on traced numbers; cited work; author's
+                    choice or declared schematic; accepted by the intended
+                    readers} (closed) with
+                    x = value(src(x)) as printed, and the article lets
+                    the reader identify src(x).
+        Cited:      ∀ (s, W) ∈ Cit: W exists ∧ W states what s takes
+                    from W.
+      Axiom:     True ∧ Traceable ∧ Cited.
+      Untraced x (closed): x is not in the article; or the article says
+                 that x is untraced and no claim rests on x, and x is then
+                 not counted in Items.
+      Independence: A17 takes the grounds as stated and A18 compares
+      statements with each other; neither looks at src(x) or at W.
+    rationale: |
+      The reader cannot repeat the author's work and relies on two things:
+      that what is printed is so, and that it could be checked. A number
+      without a source takes away the second and leaves the reader with
+      trust alone. A wrong citation is worse than none, because it looks
+      checked, and the next author copies it. Saying that something is
+      untraced costs the author little and gives the reader exactly what is
+      known.
+      Relation to other axioms. A3 asks that the sentences attached to an
+      object from prior work say what its source says; part (3) asks it of
+      every citation. A9 asks that each such claim be checked against the
+      full text, and says what is printed and where the page is recorded;
+      this axiom says what the check has to find. An error charged to
+      another work (A7) is a statement of fact like any other.
+      `academic-project` A3_every_number_traceable asks the project to keep
+      a record of how each computed value is reproduced, and
+      A1_references_hold_every_cited_work asks for the full texts. Those are
+      duties of the project. This one is a duty of the article: it covers
+      quoted and chosen numbers too, which that record leaves out, and does
+      not say what a record holds. `academic-presentation`
+      A3_source_fidelity asks the same of a slide, whose source is the
+      manuscript.
+      It breaks alone. In the second violation below the sentence says what
+      the figure shows (A17), nothing else in the article denies it (A18),
+      and no work is cited, so A9 has nothing to check. The first violation
+      is one that A9's check is there to find.
+      Origin. Added on 2026-12-31 (#70). The principle is the group `truth`
+      of the obligations table of the `propositions` plugin
+      (ManuscriptTools/manuscript-tools). The wording and the closed lists
+      are a draft for the maintainer to review; they are not his words, and
+      no style manual was checked.
+    violations:
+      - description: "A work is cited for something it does not say"
+        content: |
+          A third of the visits to branch libraries take place after six
+          in the evening (Source C, 2015).
+        explanation: |
+          Stipulated: Source C lists the opening hours of branch
+          libraries and gives no number of visits. The sentence looks
+          supported, and only a reader who opens the source finds that it
+          is not. (Constructed for this axiom; it is not taken from a
+          manuscript.)
+      - description: "A figure drawn from values that nothing produced"
+        content: |
+          Figure 2. Waiting time at the desk by number of visitors per
+          hour. Waiting time rises steeply above 50 visitors.
+        explanation: |
+          Stipulated: the curve was drawn by hand to show the expected
+          shape, and the article does not say so. The reader takes it for
+          a measurement. (Constructed for this axiom.)
+    compliant:
+      - description: "The source is one that says it, and the drawing says what it is"
+        content: |
+          Of the 398 visits in our sample, 131 (33%) began after six in
+          the evening.
+          Figure 2. Schematic: the expected shape of waiting time against
+          visitors per hour. The curve is not drawn from data.
+        explanation: |
+          The count is from the article's own data, source (a), and the
+          percentage is arithmetic on it. The figure is a declared
+          schematic, source (c). (Constructed for this axiom.)
+      - description: "An untraced number is said to be untraced"
+        content: |
+          It is often said that half of all library members never borrow a
+          book. We found no work that reports how this number was
+          obtained, and we do not use it.
+        explanation: |
+          The number is mentioned as untraced and nothing rests on it.
+          (Constructed for this axiom.)
+
+  - id: "A20_content_in_its_section"
+    name: "Content sits in the section whose role fits it"
+    one_liner: "A method section says what was done and does not interpret what came out; a results section says what came out; a discussion says what it means, and brings in no new result and no new hypothesis that is then treated as tested. The rules hold for the sections an article has; four other forms of article are settled one by one."
+    statement_natural: |
+      In an article that reports a study, a sentence can do one of three
+      things for the study: say what was done and why it was done that way
+      (procedure); say what came out, with its direct reading, that is,
+      its direction, its size and whether a stated hypothesis held
+      (outcome); or say what the outcome means: why it came out, what
+      follows from it, how it bears on other work (interpretation).
+
+      A section has a role by what it does in the article, not by its
+      heading. Three roles are in scope (closed list):
+
+      (1) Method. It gives procedure. It does not interpret what came
+          out, and it gives an outcome in two cases only (closed): the
+          outcome describes the sample or checks an instrument (a response
+          rate, a reliability), or it is the reason for a choice of
+          procedure (a pilot).
+      (2) Results. It gives outcomes. A sentence that recalls the
+          procedure may introduce them. Interpretation is left to the
+          discussion.
+      (3) Discussion, with a conclusion in a section of its own. It
+          interprets. It may restate an outcome, but gives none that the
+          results or an appendix do not give. A hypothesis that first
+          appears here is offered as one still to be tested; the article
+          does not treat it as tested, whatever its data show.
+
+      The Introduction (A4 to A6), the abstract (A13), and appendices and
+      supplementary material (A8) have axioms of their own, and this one
+      adds nothing for them.
+
+      The test. Name what each sentence does, procedure, outcome or
+      interpretation, and compare it with the role of its section.
+
+      Articles of another form (closed list of four; the axiom does not
+      ask an article to have any of the sections):
+
+      (i)   Combined "Results and Discussion": outcome and interpretation
+            may stand side by side. Each interpretation comes after the
+            outcome it interprets, and the wording shows which is which.
+            Rules (1) and (3) hold otherwise.
+      (ii)  Several studies: the rules hold within each study; the
+            discussion of one study may offer a hypothesis that a later
+            study of the same article tests.
+      (iii) Theoretical article: there is no procedure and no outcome of
+            a study, and a result may be interpreted where it is proved or
+            argued for. What holds is the end of rule (3): the discussion
+            or conclusion does not present as established what the body
+            has not established.
+      (iv)  Review: how works were searched for and selected is its
+            method, and rule (1) holds; the sections that report the works
+            are treated as in (i); rule (3) holds for its discussion.
+
+      The remedy is to move the sentence to the section of its role. A
+      hypothesis found in the discussion moves to the Introduction only
+      if it was in fact stated before the data were examined; otherwise
+      it stays, worded as untested.
+    statement_formal: |
+      For an article that reports a study, let role(S) ∈ {Method, Results,
+      Discussion} (closed; other sections are not constrained) and, for a
+      sentence s about the study, does(s) ∈ {Proc, Out, Int}.
+        M:  s ∈ Method  ⟹  does(s) = Proc
+                          ∨ (does(s) = Out ∧ s describes the sample,
+                             checks an instrument, or is the reason for a
+                             choice of procedure).
+        R:  s ∈ Results ⟹  does(s) = Out
+                          ∨ (does(s) = Proc ∧ s introduces an outcome).
+        D:  s ∈ Discussion ∧ does(s) = Out  ⟹  the outcome is given in
+                          Results or an appendix;
+            h first put forward in Discussion  ⟹  the article does not
+                          treat h as tested.
+      Axiom:   M ∧ R ∧ D, with these replacements (closed):
+        combined section:    in place of R, does(s) ∈ {Out, Int} or s
+                             introduces an outcome; each Int follows the
+                             Out it interprets and is worded as such
+        several studies:     per study; h may be tested in a later study
+        theoretical article: only: Discussion presents as established
+                             nothing that the body does not establish
+        review:              M for search and selection; the combined
+                             form for the reported works; D
+      Remedy:  move s to a section S with does(s) allowed in S.
+    rationale: |
+      A reader uses the sections to decide how to take a sentence: in the
+      method as a report of what was done, in the results as what was found,
+      in the discussion as what the authors make of it. An interpretation in
+      the method is taken as part of the procedure and passes unexamined,
+      and it prepares the reader to see the results in its light. A
+      hypothesis that appears in the discussion with its test is the more
+      serious case: the reader cannot tell that it was made after the data
+      were seen, and gives the test the weight of one that could have
+      failed. Readers also look things up by section, and what stands in the
+      wrong one is not found.
+      Relation to other axioms. A2 is about when an element arrives; this
+      axiom about the section it belongs to, and a sentence can be called
+      for and stand in the wrong section. A8 decides between appendix and
+      supplement. Which sections an article must have is a matter of the
+      house style (apa7-style, JARS A3_section_requirement); that a
+      discussion interprets in the present tense (R_T4) presupposes the
+      division made here. In a mathematical article, whether a statement is
+      a theorem or a remark is `mathematical-writing` A1_altitude_placement.
+      It breaks alone. In the second violation below the numbers are
+      stipulated to be right (A19), the claim is no stronger than they are
+      (A17), nothing conflicts (A18), nothing leans on what comes later
+      (A1), and the hypothesis gets its outcome at once (A16); the outcome
+      and the test only stand in the wrong section.
+      Origin. Added on 2026-12-31 (#70). The principle is the group
+      `placement` of the obligations table of the `propositions` plugin
+      (ManuscriptTools/manuscript-tools), which has two rules: a method
+      section does not interpret, and a discussion opens no new hypothesis.
+      The rule for results, the rule on new outcomes in the discussion, the
+      two cases in (1) and the four other forms are added here. The wording
+      is a draft for the maintainer to review; it is not his words, and no
+      style manual was checked.
+    violations:
+      - description: "(1) A method section interprets the outcome"
+        content: |
+          §2, Method. We timed 120 visits to the help desk before the desk
+          was moved to the entrance and 120 after. Visits were shorter
+          after the move because visitors no longer had to search for the
+          desk.
+        explanation: |
+          The first sentence is procedure. The second gives an outcome
+          and its cause, before the reader has seen a number. (Constructed
+          for this axiom; it is not taken from a manuscript.)
+      - description: "(3) A new hypothesis and its test appear in the discussion"
+        content: |
+          §5, Discussion. We hypothesized that the rise came from
+          families. Visits with children rose by 22% and other visits by
+          4%, a difference of 18 percentage points (95% CI 7 to 29), which
+          supports the hypothesis.
+        explanation: |
+          Stipulated: neither the Introduction nor the results mention
+          families. The reader cannot tell whether the hypothesis came
+          before the data or from them, and the outcome is not where
+          outcomes are looked for. (Constructed for this axiom.)
+    compliant:
+      - description: "Each sentence in the section of its role"
+        content: |
+          §2, Method. We timed 120 visits to the help desk before the desk
+          was moved to the entrance and 120 after, each from the front
+          door to the end of the enquiry.
+          §3, Results. The mean time fell from 9 to 6 minutes, a
+          difference of 3 minutes (95% CI 2 to 4). The walk to the desk
+          accounted for 2.8 of the 3 minutes.
+          §4, Discussion. Visits were shorter because visitors no longer
+          had to search for the desk.
+        explanation: |
+          Procedure, outcome and interpretation stand in that order, and
+          the interpretation can be compared with the outcome.
+          (Constructed for this axiom.)
+      - description: "A hypothesis that arises in the discussion is offered as untested"
+        content: |
+          §5, Discussion. In an analysis we had not planned (Section 3.4),
+          visits with children rose more than other visits. Families may
+          therefore account for the rise. This hypothesis comes from the
+          same data and is still to be tested on other branches.
+        explanation: |
+          The outcome is in the results, the hypothesis is said to come
+          from the data, and nothing is claimed as tested. (Constructed
+          for this axiom.)
+      - description: "(i) A combined section"
+        content: |
+          §3, Results and Discussion. The mean time fell by 3 minutes, of
+          which the walk to the desk accounted for 2.8. We take this to
+          mean that visitors had been searching for the desk.
+        explanation: |
+          The outcome comes first, and "we take this to mean" marks the
+          interpretation. (Constructed for this axiom.)
